@@ -1,0 +1,141 @@
+/* Ludo presentation only. The board's 15 × 15 geometry, pawn coordinates,
+   seat colors, animations, and all ID-based game controls remain intact. */
+.hub-main .game-layout { grid-template-columns:minmax(213px,245px) minmax(0,1fr) minmax(216px,250px); gap:15px; align-items:start; }
+.ludo-page-banner .platform-banner-art { width:44%; opacity:.92; }
+#playView .card { padding:17px; min-width:0; }
+#playView .left-panel { padding:19px 17px 17px; }
+#playView .fieldlabel { color:#4a356a; font-size:14px; margin:17px 0 8px; }
+#playView .switch-group { gap:7px; }
+#playView .switch-group button {
+  position:relative; min-width:0; background:#f6f1fc; border:1px solid #e4dbf3;
+  border-radius:13px; padding:12px 4px 11px; color:#675582; font-size:13px; min-height:69px;
+}
+#playView .switch-group button.selected { color:var(--hub-accent); background:linear-gradient(135deg,#f5eaff,#eae0ff); border-color:#a979f8; box-shadow:0 2px 6px #6b21dc15; }
+#playView .switch-group button.selected::after { content:""; position:absolute; right:6px; top:6px; width:7px; height:7px; background:#7516ed; border-radius:50%; }
+#playView .people { display:flex; justify-content:center; align-items:center; gap:0; padding:0; }
+#playView .people .hub-icon { width:28px; height:26px; }
+#playView .people-four .hub-icon { width:22px; height:26px; }
+#playView .entry-values button { background:#fcf9ff; border-color:#e5daf3; color:#63517c; border-radius:9px; }
+#playView .entry-values button.selected { background:#e8daff; border-color:#aa82f1; color:var(--hub-accent); }
+#playView .prize-preview { padding:14px 11px; background:linear-gradient(140deg,#f5ecff,#ede1fc); border:1px solid #e1d0f8; border-radius:13px; }
+#playView .prize-preview b, #playView .ranked-entry { color:#621bc9; }
+#playView .ranked-entry { border-color:#e0d1f4; }
+#playView .large { padding:13px; margin-top:15px; }
+#playView .plain-action { border-radius:11px; color:#482775; padding:8px 3px; font-size:14px; }
+#playView .plain-action:hover { color:#5416c8; background:#f0e8fb; }
+#playView .small-icon { width:33px; height:33px; border-radius:10px; background:#eee5ff; color:#621add; }
+#playView .small-icon .hub-icon { width:18px; height:18px; }
+#playView .lobby-box, #playView .mainnet-preview { background:#f1eafb; border:1px solid #e2d4f5; border-radius:13px; }
+#playView .code-line b { color:#4a16ba; font-size:17px; overflow-wrap:anywhere; }
+#playView .small-btn { color:var(--hub-accent); border-color:#dbccf3; border-radius:8px; padding:7px 11px; }
+#playView .mainnet-lock { background:#e8dcfa; color:#634096; }
+#playView .mainnet-preview-title { color:#492d70; }
+#playView .board-panel { padding:15px; }
+#playView .board-top { margin-bottom:12px; }
+#playView .board-title h2 { font-size:20px; color:var(--hub-ink); font-weight:850; }
+#playView .board-title small { font-size:13px; color:#79688f; }
+#playView .icon-btn { background:#f8f3ff; color:#6a2bd2; border:1px solid #e3d5f6; border-radius:12px; width:40px; height:40px; }
+#playView .icon-btn:hover { background:#ece0ff; }
+#playView .board-frame {
+  background:linear-gradient(140deg,#7242c8,#38216e 56%,#9b69e9);
+  padding:9px; border:1px solid #6c46b7; border-radius:16px; 
+  box-shadow:0 4px 10px #37205e29,inset 0 1px 0 #ffffff55,inset 0 -2px 4px #1a084466;
+  max-width:min(100%,620px); margin-inline:auto;
+}
+#playView .board { border:1px solid #3b206e; border-radius:8px; }
+#playView .tile:not(.lane):not(.start) { background:#fffdfd; }
+#playView .tile { border-color:#c9c2d7; }
+#playView .home { background:linear-gradient(140deg,var(--color) 0%,var(--dark) 155%); }
+#playView .home-box { box-shadow:0 5px 12px #1a0a3029,inset 0 2px 5px #ffffff60; }
+#playView .home-label { color:#fffffff0; }
+#playView .center-dot { color:#6113f0; }
+#playView .board-bottom { max-width:min(100%,620px); margin:11px auto; font-size:12px; color:#6c5b87; flex-wrap:wrap; }
+#playView .mini-pawn { background:#771cf0; border-color:#c9adff; }
+#playView .turn-banner { border-radius:13px; background:#f1eaff; border-color:#e2d4f8; padding:11px 13px; }
+#playView .banner-icon { background:#e1d1ff; color:#621be4; }
+#playView .turn-banner b { font-size:14px; }
+#playView .turn-banner small { font-size:13px; color:#74648d; }
+#playView .turn-banner.is-your-turn { background:#ede0ff; border-color:#b896f3; }
+#playView .turn-banner.is-your-turn .banner-icon { background:var(--hub-gradient); color:#fff; box-shadow:0 3px 10px #6718e338; }
+#playView .turn-banner.is-winner { background:#eafaf1; border-color:#b9ebcd; }
+#playView .turn-banner.is-winner .banner-icon { background:#138054; color:white; }
+#playView .turn-banner.is-locked { background:#fff6df; border-color:#efdfb7; }
+#playView .turn-banner.is-locked .banner-icon { background:#ffebbb; color:#855800; }
+#playView .right-panel { display:grid; gap:13px; min-width:0; }
+#playView .activity-card { margin:0; }
+#playView .status-label { display:inline-flex; background:#eee8f9; padding:7px 10px; border:1px solid #e9e0f5; border-radius:9px; margin:0 0 12px; color:#685481; font-size:12px; }
+#playView .player-list { grid-template-columns:1fr; }
+#playView .player-row { background:#fffdff; border-color:#e7e0f1; padding:8px 7px; border-radius:12px; gap:7px; min-height:52px; }
+#playView .player-row.current { background:var(--tint); border-color:var(--color); box-shadow:0 2px 7px #37205e10; }
+#playView .player-avatar { border-radius:11px; }
+#playView .player-avatar.empty { background:#ece5f6; color:#a792c5; }
+#playView .player-row > div { min-width:0; }
+#playView .player-row strong { max-width:100%; font-size:13px; }
+#playView .player-row small { color:#726484; font-size:12px; }
+#playView .progress-count { color:#644b85; }
+#playView .status-card .divider { margin:15px 0 12px; }
+#playView .dice-section { margin:12px 0 15px; padding:10px; border:1px solid #e5d9f6; background:linear-gradient(140deg,#f1e7fd,#f9f5ff); border-radius:13px; gap:11px; }
+#playView .dice { width:61px; height:61px; border:1px solid #dac9f7; box-shadow:0 4px 0 #c6b3e6,0 5px 8px #4a267325; }
+#playView .pip { background:#32145d; }
+#playView .dice-label strong { color:#31164e; font-size:15px; }
+#playView .dice-label span { font-size:12px; color:#716084; line-height:1.3; }
+#playView .timer { color:var(--hub-muted); background:#f0e9fa; padding:9px 11px; border-radius:10px; }
+#playView .timer b { color:var(--hub-accent); }
+#playView .timer.timer-urgent b { color:#c02b40; }
+#playView .activity-card li { color:#75678c; border-color:#ece4f6; }
+#playView .activity-card li:first-child .log-dot { background:#7b27e9; }
+#playView .payment-status, #playView #paymentTx { color:#5c1bc3; }
+#playView .pay-rows { border:1px solid #e5d9f5; padding:11px; background:#f6efff; border-radius:12px; }
+#playView .escrow-track { background:#e6dcf3; }
+#playView .funding-gate { background:#210f4d43; }
+#playView .gate-panel { background:#fdfaff; border-color:#e6d6fa; color:var(--hub-ink); box-shadow:0 12px 34px #21104648; }
+#playView .gate-lock { background:#eee1ff; color:var(--hub-accent); }
+#playView .gate-panel > p { color:var(--hub-muted); }
+#playView .gate-refresh { color:var(--hub-accent); }
+#playView .gate-panel .btn:disabled { background:#eee7f8; color:#8976aa; }
+#playView .kickoff { background:linear-gradient(145deg,#211047ed,#4a16a6ee); }
+#playView .kickoff-icon .hub-icon { width:33px; height:33px; }
+@media(min-width:1350px) {
+  .hub-main .game-layout { grid-template-columns:minmax(225px,255px) minmax(0,1fr) minmax(225px,270px); }
+}
+@media(max-width:1210px) and (min-width:1051px) {
+  .hub-main .game-layout { grid-template-columns:minmax(185px,205px) minmax(0,1fr) minmax(185px,205px); gap:10px; }
+  #playView .card { padding:13px; }
+  #playView .board-panel { padding:12px; }
+  #playView .platform-panel-title h2 { font-size:18px; }
+  #playView .platform-panel-icon { width:35px; height:35px; }
+  #playView .platform-panel-icon .hub-icon { width:21px; height:21px; }
+}
+@media(max-width:1050px) and (min-width:861px) {
+  .hub-main .game-layout { grid-template-columns:minmax(185px,210px) minmax(0,1fr) minmax(185px,220px); gap:12px; }
+}
+@media(max-width:860px) and (min-width:681px) {
+  .hub-main .game-layout { grid-template-columns:minmax(200px,240px) minmax(0,1fr); gap:12px; }
+  #playView .right-panel { grid-column:1/-1; grid-template-columns:1fr 1fr; align-items:start; }
+  #playView .right-panel .status-card { grid-row:span 2; }
+}
+@media(max-width:680px) {
+  .hub-main .game-layout { grid-template-columns:minmax(0,1fr); gap:11px; }
+  #playView .left-panel { order:0; }
+  #playView .board-panel { order:1; padding:12px; }
+  #playView .right-panel { order:2; grid-column:auto; display:grid; gap:11px; }
+  #playView .game-layout:has(#quitGame:not([hidden])) .board-panel,
+  #playView .game-layout:has(#fundingGate:not([hidden])) .board-panel { order:0; }
+  #playView .game-layout:has(#quitGame:not([hidden])) .right-panel,
+  #playView .game-layout:has(#fundingGate:not([hidden])) .right-panel { order:1; }
+  #playView .game-layout:has(#quitGame:not([hidden])) .left-panel,
+  #playView .game-layout:has(#fundingGate:not([hidden])) .left-panel { order:2; }
+  #playView .card { padding:15px; }
+  #playView .board-frame { padding:6px; border-radius:12px; }
+  #playView .player-list { grid-template-columns:1fr 1fr; }
+  #playView .status-card .dice-section { display:flex; width:auto; margin:10px 0; }
+  #playView .status-card #rollBtn { display:flex; width:100%; }
+  #playView .player-row strong { font-size:12px; }
+  #playView .player-row small { font-size:11px; }
+  #playView .ludo-page-banner .platform-banner-art { width:72%; opacity:.45; }
+}
+
+/* Keep the board and turn guidance in view on most desktop displays. */
+@media(min-width:1051px) {
+  #playView .board-frame, #playView .board-bottom { max-width:min(100%,620px,max(405px,calc(100dvh - 438px))); }
+}

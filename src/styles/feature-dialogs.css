@@ -1,0 +1,54 @@
+/* Common visual language for wallet, swap, rules/history, toast and settlement.
+   Success/warning/error states and external wallet/token logos keep their colors. */
+dialog { border:1px solid #e5d8f6; color:var(--hub-ink); background:#fdfaff; border-radius:23px; box-shadow:0 24px 80px #21104244,0 3px 12px #32196018; max-height:calc(100dvh - 28px); }
+dialog::backdrop, .swap-dialog::backdrop, .hub-info-dialog::backdrop { background:#1a0b3f82; backdrop-filter:blur(5px); }
+.modal-inner { background:radial-gradient(ellipse at 95% 0,#ede1ff,transparent 48%),#fdfaff; padding:26px; }
+.modal-inner h2 { color:var(--hub-ink); font-weight:850; }
+.close,.swap-close { background:#eee6fa; color:#6a41a6; border:1px solid #e3d6f3; border-radius:12px; line-height:1; }
+.close:hover,.swap-close:hover:not(:disabled) { background:#e4d4fa; color:#581ac4; }
+.modal-inner li::marker { color:#7b2cdd; }
+.history-row { border-color:#e8dff4; }
+.wallet-hero-icon, .wallet-option-icon { background:#eee4ff; color:var(--hub-accent); border-radius:14px; }
+.wallet-hero-icon { background:linear-gradient(145deg,#f2e6ff,#dcc8fb); border:1px solid #ddccf4; }
+.wallet-option { color:var(--hub-ink); background:#fdfaff; border-color:#e3d9f1; border-radius:14px; }
+.wallet-option:hover:not(:disabled) { background:#f2e9ff; border-color:#c6a6f4; box-shadow:0 4px 10px #6a28d414; }
+.wallet-option-action { color:#6320d6; }
+.wallet-safe { color:#5d4879; background:#f0e9fb; border-color:#e4d9f4; }
+.wallet-safe-icon { color:#6122c3; background:#e5d5ff; }
+.wallet-empty,.wallet-profile { background:#f7f0ff; border-color:#e0d3f2; }
+.wallet-profile-meta code { color:#6f5e85; }
+.toast { --notice:#6a1bd9; --notice-bg:#eee2ff; border-color:#e0d3f4; border-left-color:var(--notice); background:#fdfaff; box-shadow:0 14px 35px #2c175839; border-radius:15px; }
+.toast p { color:#615071; }
+.toast button:hover { background:#eee4fa; }
+.result-dialog { border-color:#dfcef7; }
+.result-dialog.victory { --result:#6b12dd; --result-bg:#ead5ff; }
+.result-dialog.defeat { --result:#735d91; --result-bg:#f0e8f7; }
+.result-medal { border-color:#e1d3f5; box-shadow:0 12px 28px #6323d52b; }
+.victory .result-medal::after { border-color:#be9cf6; }
+.result-points { background:#f1e7ff; border-color:#e1cdf8; color:#5927aa; }
+.settlement-inner { background:var(--hub-card-bg); }
+.settlement-icon { background:#ede0ff; color:var(--hub-accent); }
+.settlement-summary { border-color:#e4d6f5; background:#f6efff; }
+.settlement-summary > div { color:#6d5489; border-color:#e5d9f1; }
+.settlement-inner .settlement-meta { color:#6b5b83; }
+.swap-dialog { --swap-blue:var(--hub-accent); --swap-muted:var(--hub-muted); --swap-line:#e7ddf3; --swap-surface:#f8f2ff; background:var(--hub-card-bg); border-color:#e4d7f3; }
+.swap-heading-icon { background:#ece0ff; color:var(--hub-accent); }
+.swap-network { background:#f2ebfa; border-color:#ede3f5; }
+.swap-chain { color:#543977; }
+.swap-token-card { border-color:#e5d9f3; }
+.swap-pay-card { border-color:#e0cff8; background:#f2e9ff; }
+.swap-pay-card:focus-within { border-color:#bc94f5; box-shadow:0 0 0 3px #7d20e312; }
+.swap-token-top { color:#604e7a; }
+.swap-max { background:#e7d7ff; border-color:#d9c2fa; color:#6a1ad6; }
+.swap-max:hover:not(:disabled) { background:#ddcafc; }
+.swap-token { border-color:#e4d9f2; }
+.swap-direction button { background:#ede2ff; color:#6421c6; border-color:#dcc8f6; }
+.swap-direction button:not(:disabled):hover { background:#e0cdfc; }
+.swap-quote { border-color:#e4d8f2; }
+.swap-quote div:first-child dd { color:#5926b1; }
+.swap-action:not(:disabled) { background:var(--hub-gradient); }
+.swap-action:disabled { background:#e9e0f6; color:#796597; }
+.swap-review { background:#f4ebff; border-color:#e1d0f8; }
+.swap-review h3 { color:#5c279e; }
+.swap-explorer { color:#6326bf; }
+@media(max-width:450px) { .modal-inner { padding:23px 18px; } }

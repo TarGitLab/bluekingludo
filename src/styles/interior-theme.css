@@ -1,0 +1,103 @@
+/* Shared page system for Ludo, rankings and future game views.
+   Network brand colors and gameplay seat colors are not theme tokens. */
+:root {
+  --ink: var(--hub-ink);
+  --muted: var(--hub-muted);
+  --line: var(--hub-border);
+  --hub-card-bg: linear-gradient(145deg,#fefcff,#f7f3ff);
+  --hub-panel-bg: #fbf8ff;
+  --hub-subtle-bg: #f0eafb;
+  --hub-field-border: #ded5f0;
+  --hub-focus: #9b71f8;
+  --hub-deep: #211048;
+}
+body { color: var(--hub-ink); }
+button:focus-visible, a:focus-visible, input:focus-visible, [tabindex="0"]:focus-visible { outline-color: var(--hub-focus); }
+.hub-main #playView, .hub-main #leaderboardView { padding-top: 0; }
+.platform-page-banner {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 150px; align-items: center;
+  background: radial-gradient(ellipse at 75% 115%,#5e24ea,transparent 60%),linear-gradient(105deg,#1a0c42 0%,#251060 65%,#37128c);
+  border-radius: var(--hub-radius); color:#fff; padding: 22px 29px; margin-bottom: 17px;
+  box-shadow: 0 5px 14px #37145d19;
+}
+.platform-page-banner .platform-banner-art {
+  position:absolute; z-index:-1; top:0; right:0;
+  width: 45%; height:100%; aspect-ratio:auto !important; opacity:.88;
+  mask-image:linear-gradient(90deg,transparent,#000 30%);
+}
+.platform-banner-copy { min-width:0; max-width:72%; }
+.platform-banner-eyebrow { display:flex; align-items:center; gap:8px; color:#d5c6ff; font-size:12px; font-weight:800; letter-spacing:1.8px; }
+.platform-banner-eyebrow .hub-icon { width:19px; height:19px; color:#c5a5ff; }
+.hub-main .platform-page-banner h1 { color:#fff; font-size:clamp(32px,3.25vw,46px); letter-spacing:-1.5px; margin:6px 0 7px; line-height:1.08; font-weight:850; }
+.hub-main .platform-page-banner h1 span { color:#bda0ff; }
+.platform-page-banner p { color:#e7dffb; font-size:15px; line-height:1.45; max-width:610px; }
+.platform-banner-controls { align-self:flex-start; flex:none; position:relative; display:flex; align-items:center; }
+.platform-banner-controls .btn { margin:0; min-height:42px; }
+.platform-banner-controls .free-pill { display:flex; background:#130a328c; color:#fff; border:1px solid #cfbbff60; padding:10px 14px; box-shadow:0 3px 10px #17094345; }
+.platform-banner-controls .free-pill .dot { box-shadow:0 0 0 3px #ffffff18; }
+.platform-banner-controls .free-pill[data-mode-status="testnet"] { background:#42268dcc; color:#f0e6ff; }
+.platform-banner-controls .free-pill[data-mode-status="mainnet"] { background:#211b4dcc; color:#f1eaff; }
+.hub-main .card, .hub-main .board-panel {
+  background: var(--hub-card-bg); border:1px solid var(--hub-border); 
+  border-radius:var(--hub-radius); box-shadow:var(--hub-shadow);
+}
+.platform-panel-heading { display:flex; gap:10px; align-items:center; margin-bottom:17px; }
+.platform-panel-icon, .board-mark { flex:none; display:grid; place-items:center; width:42px; height:42px; border-radius:13px; background:linear-gradient(140deg,#eee6ff,#e0d1ff); color:var(--hub-accent); box-shadow:inset 0 1px 0 #fff8; }
+.platform-panel-icon .hub-icon, .board-mark .hub-icon { width:25px; height:25px; }
+.platform-panel-title { min-width:0; }
+.platform-panel-title .kicker { font-size:10px; letter-spacing:1.25px; margin-bottom:4px; color:#795fa9; }
+.hub-main .platform-panel-title h2 { color:var(--hub-ink); font-size:20px; font-weight:850; letter-spacing:-.55px; margin:0; line-height:1.15; }
+.hub-main .platform-panel-title h3 { color:var(--hub-ink); font-size:17px; font-weight:800; margin:0; line-height:1.2; }
+.btn { border-radius:13px; font-weight:750; }
+.btn.primary { color:#fff; background:var(--hub-gradient); box-shadow:0 4px 10px #5c09e425; }
+.hub-main .btn.primary { background:var(--hub-gradient); }
+.btn.primary:not(:disabled):hover, .hub-main .btn.primary:not(:disabled):hover { background:var(--hub-accent-hover); }
+.btn.primary:disabled { background:#e7dff5; color:#725b9e; opacity:1; box-shadow:none; }
+.btn.outline, .hub-main .btn.outline { background:#fdfbff; color:#541bc0; border:1px solid #dfd2f4; }
+.btn.outline:not(:disabled):hover, .hub-main .btn.outline:not(:disabled):hover { background:#f0e7fc; border-color:#c7aaf5; }
+.btn.subtle { color:#74658c; }
+.btn.subtle:hover { background:#eee8f9; }
+.input { background:#fffdff; border:1px solid var(--hub-field-border); color:var(--hub-ink); border-radius:12px; font-size:15px; }
+.input::placeholder { color:#9485ab; }
+.input:focus { border-color:var(--hub-focus); }
+.divider { background:var(--hub-border); }
+.text-btn { color:#6320c9; }
+.text-btn:hover { color:var(--hub-accent-hover); }
+.hub-main footer { margin-top:15px; padding:16px 5px 20px; border-top:1px solid #e5def1; color:#796d91; font-size:12px; }
+.hub-main footer img { border-radius:7px; display:block; width:26px; height:26px; }
+.topbar .wallet.connected { background:#efe6ff; color:#4b13bc; border:1px solid #d8c4f9; box-shadow:none; }
+.topbar .wallet.connected:hover { background:#e6d8fc; }
+.topbar .network-switch-trigger:hover, .topbar .network-switch-trigger[aria-expanded="true"], .topbar .swap-btn:hover:not(:disabled) { background:#eee3ff; border-color:#d9c6f4; }
+.network-menu { background:#fcfaff; border-color:#e4d9f4; box-shadow:0 14px 30px #28105729; border-radius:17px; padding:7px; }
+.network-option { color:var(--hub-ink); border-radius:11px; background:transparent; }
+.network-option:hover,.network-option:focus-visible { background:#f1e9fd; }
+.network-option.selected { background:#eee4ff; border-color:#ddcbf7; }
+.network-option-copy small { color:var(--hub-muted); }
+.network-option-check { color:var(--hub-accent); }
+@media(max-width:780px) {
+  .platform-page-banner { min-height:138px; padding:19px 21px; }
+  .platform-banner-copy { max-width:76%; }
+  .platform-page-banner .platform-banner-art { width:56%; opacity:.58; }
+}
+@media(max-width:600px) {
+  .platform-page-banner { min-height:0; display:grid; grid-template-columns:1fr; gap:14px; padding:19px 17px; }
+  .platform-banner-copy { max-width:100%; }
+  .platform-page-banner p { font-size:14px; }
+  .platform-page-banner .platform-banner-art { width:72%; opacity:.38; }
+  .platform-banner-controls { justify-self:start; }
+  .platform-banner-controls .free-pill { padding:7px 12px; font-size:13px; }
+  .platform-banner-controls .btn { min-height:38px; padding:8px 13px; }
+  .hub-main footer { margin-top:14px; }
+}
+@media(max-width:650px) {
+  /* Keep all four header destinations navigable on mobile. */
+  .topbar nav { display:flex; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .btn, .network-option { transition:none; }
+}
+
+/* Filled glyphs use purple pips against the active white icon silhouette. */
+.hub-side-link.active .hub-icon { --icon-cutout:#6500ed; }
+a.hub-side-link.active:hover, button.hub-side-link.active:hover { background:linear-gradient(116deg,#852afd,#6500ed 63%,#4f00d5); color:white; }

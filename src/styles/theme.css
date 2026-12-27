@@ -1,0 +1,15 @@
+/* Platform design tokens. Change this file to reskin the hub, not game logic. */
+:root {
+  --hub-accent: #5a20e8;
+  --hub-accent-hover: #4613c7;
+  --hub-accent-soft: #eee6ff;
+  --hub-ink: #181333;
+  --hub-muted: #716b87;
+  --hub-bg: #f6f4fc;
+  --hub-surface: #fff;
+  --hub-border: #e6e0f0;
+  --hub-radius: 17px;
+  --hub-shadow: 0 4px 16px #23144b08, 0 1px 3px #23144b09;
+  --hub-sidebar: 184px;
+  --hub-rail: 286px;
+}
