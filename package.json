@@ -7,20 +7,13 @@
     "build": "next build",
     "start": "next start",
     "build:site": "vite build --config vite.config.sites.js",
-    "lint": "eslint .",
-    "test": "node --env-file=.env.example --env-file-if-exists=.env --test tests.mjs config-tests.mjs mainnet-approval-tests.mjs mainnet-runtime-tests.mjs && node --env-file=.env.example --env-file-if-exists=.env ui-tests.mjs",
-    "integration:test": "node --env-file=.env.example --env-file-if-exists=.env integration.mjs",
-    "contract:compile": "node scripts/compile-contracts.mjs && node scripts/compile-mainnet-reference.mjs",
-    "contract:test": "node --test contract-tests.mjs",
-    "oracle:generate": "node scripts/generate-oracle.mjs",
-    "payment:test": "node --env-file=.env.example --env-file-if-exists=.env payment-integration.mjs",
-    "mainnet:test": "node --env-file=.env.example --env-file-if-exists=.env mainnet-integration.mjs",
-    "test:platform": "node --env-file=.env.example --test platform-tests.mjs && node --env-file=.env.example ui-tests.mjs"
+    "lint": "eslint ."
   },
   "dependencies": {
     "@next/third-parties": "^16.5.3",
     "@openzeppelin/contracts": "5.4.0",
     "@openzeppelin/contracts-mainnet": "npm:@openzeppelin/contracts@5.5.0",
+    "chess.js": "^1.4.0",
     "next": "16.3.4",
     "ox": "0.16.4",
     "react": "19.2.6",

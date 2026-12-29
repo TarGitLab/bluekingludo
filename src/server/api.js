@@ -1,3 +1,4 @@
+import { chessAPI } from "./chess/service.js";
 import {
   COLORS,
   LABELS,
@@ -62,6 +63,7 @@ import {
 import { enterPaid, paidRoomRequest } from "./payments/matches.js";
 
 async function api(req, env, url) {
+  if (url.pathname.startsWith("/api/chess/")) return chessAPI(req, env, url.pathname);
   const supported =
     /^\/api\/(?:mainnet\/(?:config|match)|testnet\/(?:config|match)|leaderboard|match|room\/[A-Z0-9]{10})$/;
   if (!supported.test(url.pathname)) return json({ error: "Not found" }, 404);

@@ -11,7 +11,7 @@ export default function Sidebar() {
       <nav aria-label="Game navigation">
         <a className="hub-side-link active" href="/" data-platform-page="catalog" aria-current="page"><span className="hub-side-icon"><HubIcon name="grid" /></span>All Games</a>
         <a className="hub-side-link" href={gamePath(ludo)} data-platform-page={ludo.page}><span className="hub-side-icon"><HubIcon name="dice" /></span>Ludo</a>
-        <button className="hub-side-link" type="button" data-planned-game="chess"><span className="hub-side-icon"><HubIcon name="chess" /></span>Chess</button>
+        <a className="hub-side-link" href="/games/chess" data-platform-page="chess"><span className="hub-side-icon"><HubIcon name="chess" /></span>Chess</a>
       </nav>
       <div className="hub-side-note">
         <div className="hub-side-promo">

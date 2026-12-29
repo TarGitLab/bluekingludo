@@ -1,3 +1,4 @@
+import {newChessState, applyMove, expireClock, finish, opposite, clockValues} from "../../games/chess/domain/engine.js";
 import {
   COLORS,
   LABELS,
@@ -82,6 +83,11 @@ async function paidEnvelope(row, g, key, ctx, includeAdmission = false) {
     closedReason: p.closedReason || null,
     refundAvailableAt: p.settleDeadline || p.joinDeadline,
   };
+  if (g.gameType === "chess") {
+    body.me = me?.color || null;
+    body.game.clocks = clockValues(g);
+    body.game.turnStarted = g.phase === "playing" ? Date.now() : null;
+  }
   const now = Math.floor(Date.now() / 1000);
   if (me && !me.funded && g.phase === "waiting" && p.status === "funding") {
     body.payment.canLeave = true;
@@ -108,7 +114,7 @@ async function paidEnvelope(row, g, key, ctx, includeAdmission = false) {
     g.phase === "finished" &&
     p.status === "awaiting_settlement" &&
     p.settleDeadline > now &&
-    ctx?.oracle
+    ctx?.oracle && me && fullPaidFunding(g)
   ) {
     const winner = g.players.find((x) => x.color === g.winner);
     if (winner?.wallet) {
@@ -124,15 +130,15 @@ async function paidEnvelope(row, g, key, ctx, includeAdmission = false) {
   }
   return body;
 }
-async function createPaidRoom(db, key, name, size, entry, priv, wallet, ctx) {
+async function createPaidRoom(db, key, name, size, entry, priv, wallet, ctx, gameType) {
   const id = crypto.randomUUID().replaceAll("-", "").slice(0, 10).toUpperCase();
   const player = {
-    ...makePlayer(key, name, paletteFor(size)[0]),
+    ...(gameType === "chess" ? {key,name,color:"w"} : makePlayer(key, name, paletteFor(size)[0])),
     wallet,
     funded: false,
     admissionIssued: false,
   };
-  const g = createGame([player], size);
+  const g = gameType === "chess" ? {...newChessState([player]), size:2, gameType, winner:null, log:[]} : createGame([player], size);
   g.phase = "waiting";
   g.payment = {
     mode: ctx.mode,
@@ -162,10 +168,10 @@ async function createPaidRoom(db, key, name, size, entry, priv, wallet, ctx) {
     .run();
   return paidEnvelope(row, g, key, ctx);
 }
-async function addPaidPlayer(db, row, key, name, wallet, ctx) {
+async function addPaidPlayer(db, row, key, name, wallet, ctx, gameType) {
   const g = JSON.parse(row.state);
   if (
-    !g.payment ||
+    !g.payment || (g.gameType || "ludo") !== gameType ||
     paidMode(g.payment) !== ctx.mode ||
     !["waiting", "playing"].includes(g.phase)
   )
@@ -184,11 +190,11 @@ async function addPaidPlayer(db, row, key, name, wallet, ctx) {
     g.players.length >= g.size
   )
     return null;
-  const color = paletteFor(g.size).find(
+  const color = (gameType === "chess" ? ["w","b"] : paletteFor(g.size)).find(
     (c) => !g.players.some((p) => p.color === c),
   );
   g.players.push({
-    ...makePlayer(key, name, color),
+    ...(gameType === "chess" ? {key,name,color} : makePlayer(key, name, color)),
     wallet,
     funded: false,
     admissionIssued: false,
@@ -197,7 +203,7 @@ async function addPaidPlayer(db, row, key, name, wallet, ctx) {
     ? paidEnvelope({ ...row, version: row.version + 1 }, g, key, ctx)
     : null;
 }
-async function enterPaid(req, env, key, ctx, mode = "testnet") {
+async function enterPaid(req, env, key, ctx, mode = "testnet", gameType = "ludo") {
   if (!ctx?.launchEnabled)
     return json(
       {
@@ -231,6 +237,8 @@ async function enterPaid(req, env, key, ctx, mode = "testnet") {
     return json({ error: e.message }, 401);
   }
   const db = env.DB;
+  if (!(gameType === "chess" ? size === 2 : [2,4].includes(size)) || !PAYMENT_ALLOWED.includes(entry))
+    return json({ error: "Select a valid paid entry and player count." }, 400);
   if (body.code) {
     const id = String(body.code).trim().toUpperCase();
     if (!/^[A-Z0-9]{10}$/.test(id))
@@ -239,6 +247,7 @@ async function enterPaid(req, env, key, ctx, mode = "testnet") {
       const row = await getRoom(db, id);
       if (!row) return json({ error: "Room not found." }, 404);
       const g = JSON.parse(row.state);
+      if ((g.gameType || "ludo") !== gameType) return json({error:"This code belongs to another game."},409);
       if (!g.payment)
         return json(
           { error: "This is a free room. Choose Free Play to join." },
@@ -258,7 +267,7 @@ async function enterPaid(req, env, key, ctx, mode = "testnet") {
           409,
         );
       try {
-        const result = await addPaidPlayer(db, row, key, name, wallet, ctx);
+        const result = await addPaidPlayer(db, row, key, name, wallet, ctx, gameType);
         if (result) return json(result);
       } catch (e) {
         return json({ error: e.message }, 409);
@@ -266,20 +275,18 @@ async function enterPaid(req, env, key, ctx, mode = "testnet") {
     }
     return json({ error: "Room is full, expired, or started." }, 409);
   }
-  if (![2, 4].includes(size) || !PAYMENT_ALLOWED.includes(entry))
-    return json({ error: "Select a valid paid entry and player count." }, 400);
   // Resume existing reservations rather than creating another deposit obligation.
   const own = await db
     .prepare(
-      "SELECT * FROM rooms WHERE status LIKE 'paid_%' AND COALESCE(json_extract(state,'$.payment.mode'),'testnet')=? AND json_extract(state,'$.payment.joinDeadline')>? AND EXISTS (SELECT 1 FROM json_each(state,'$.players') WHERE json_extract(value,'$.key')=? OR lower(json_extract(value,'$.wallet'))=lower(?)) ORDER BY updated DESC LIMIT 5",
+      "SELECT * FROM rooms WHERE status LIKE 'paid_%' AND COALESCE(json_extract(state,'$.gameType'),'ludo')=? AND COALESCE(json_extract(state,'$.payment.mode'),'testnet')=? AND json_extract(state,'$.payment.joinDeadline')>? AND EXISTS (SELECT 1 FROM json_each(state,'$.players') WHERE json_extract(value,'$.key')=? OR lower(json_extract(value,'$.wallet'))=lower(?)) ORDER BY updated DESC LIMIT 5",
     )
-    .bind(mode, Math.floor(Date.now() / 1000), key, wallet)
+    .bind(gameType, mode, Math.floor(Date.now() / 1000), key, wallet)
     .all();
   for (const r of own.results) {
     const g = JSON.parse(r.state);
     if (g.phase === "waiting" || g.phase === "playing") {
       try {
-        const result = await addPaidPlayer(db, r, key, name, wallet, ctx);
+        const result = await addPaidPlayer(db, r, key, name, wallet, ctx, gameType);
         if (result) return json(result);
       } catch (e) {
         return json({ error: e.message }, 409);
@@ -290,13 +297,13 @@ async function enterPaid(req, env, key, ctx, mode = "testnet") {
     for (let i = 0; i < 3; i++) {
       const rows = await db
         .prepare(
-          "SELECT * FROM rooms WHERE size=? AND private=0 AND status='paid_waiting' AND COALESCE(json_extract(state,'$.payment.mode'),'testnet')=? AND json_extract(state,'$.payment.entry')=? AND json_extract(state,'$.payment.joinDeadline')>? ORDER BY updated ASC LIMIT 10",
+          "SELECT * FROM rooms WHERE size=? AND private=0 AND status='paid_waiting' AND COALESCE(json_extract(state,'$.gameType'),'ludo')=? AND COALESCE(json_extract(state,'$.payment.mode'),'testnet')=? AND json_extract(state,'$.payment.entry')=? AND json_extract(state,'$.payment.joinDeadline')>? ORDER BY updated ASC LIMIT 10",
         )
-        .bind(size, mode, entry, Math.floor(Date.now() / 1000))
+        .bind(size, gameType, mode, entry, Math.floor(Date.now() / 1000))
         .all();
       for (const row of rows.results) {
         try {
-          const result = await addPaidPlayer(db, row, key, name, wallet, ctx);
+          const result = await addPaidPlayer(db, row, key, name, wallet, ctx, gameType);
           if (result) return json(result);
         } catch (e) {
           return json({ error: e.message }, 409);
@@ -306,7 +313,7 @@ async function enterPaid(req, env, key, ctx, mode = "testnet") {
     }
   }
   return json(
-    await createPaidRoom(db, key, name, size, entry, priv, wallet, ctx),
+    await createPaidRoom(db, key, name, size, entry, priv, wallet, ctx, gameType),
   );
 }
 async function chainMatch(ctx, matchId) {
@@ -433,13 +440,15 @@ async function syncPaid(g, ctx, player, force = false) {
   } else if (c.state === 2 && fullPaidFunding(g)) {
     if (g.phase === "waiting") {
       g.phase = "playing";
-      g.deadline = Date.now() + 30000;
+      if (g.gameType === "chess") g.turnStarted = Date.now();
+      else g.deadline = Date.now() + 30000;
       addLog(g, "All " + ctx.currency + " deposits confirmed. Match started.");
     }
-    p.status = g.phase === "finished" ? "awaiting_settlement" : "funded";
+    p.status = g.phase === "finished" ? (g.gameType === "chess" && !g.winner ? "draw_pending_refund" : "awaiting_settlement") : "funded";
   } else if (g.phase === "playing" || g.phase === "waiting") {
     // Incomplete funding (including a reservation or an allowance) never grants a turn.
     if (g.phase === "playing") {
+      if (g.gameType === "chess") {g.clocks = clockValues(g); g.turnStarted = null;}
       g.phase = "waiting";
       g.deadline = 0;
       addLog(g, "Funding confirmation incomplete. Match locked.");
@@ -448,13 +457,13 @@ async function syncPaid(g, ctx, player, force = false) {
   }
   return before !== JSON.stringify(g);
 }
-async function paidRoomRequest(db, id, key, body, ctx) {
+async function paidRoomRequest(db, id, key, body, ctx, gameType = "ludo") {
   let verified = false;
   for (let i = 0; i < 5; i++) {
     let row = await getRoom(db, id);
     if (!row) return json({ error: "Room not found." }, 404);
     let g = JSON.parse(row.state);
-    if (!g.payment) return json({ error: "Not a paid room." }, 409);
+    if (!g.payment || (g.gameType || "ludo") !== gameType) return json({ error: "Not a paid room for this game." }, 409);
     if (
       ctx &&
       (paidMode(g.payment) !== ctx.mode ||
@@ -595,7 +604,8 @@ async function paidRoomRequest(db, id, key, body, ctx) {
       }
       return json(await paidEnvelope(row, g, key, ctx, true));
     }
-    if (paidGameReady(g) && Date.now() >= g.deadline) {
+    if (paidGameReady(g) && gameType === "chess" && expireClock(g)) changed = true;
+    if (gameType !== "chess" && paidGameReady(g) && Date.now() >= g.deadline) {
       autoMove(g);
       addLog(g, "Turn timer: automatic action.");
       changed = true;
@@ -617,7 +627,14 @@ async function paidRoomRequest(db, id, key, body, ctx) {
         return json({ error: "Match is not in play." }, 409);
       if (body.version !== row.version)
         return json({ error: "Match changed. Try again." }, 409);
-      if (body.action === "leave") {
+      if (gameType === "chess") {
+        try {
+          if (["resign","leave"].includes(body.action)) finish(g,{winner:opposite(player.color),reason:"Resignation"});
+          else if (body.action === "move") applyMove(g, player.color, body);
+          else return json({error:"Invalid chess action."},400);
+          changed = true;
+        } catch (e) { return json({error:e.message},400); }
+      } else if (body.action === "leave") {
         forfeit(g, index);
         changed = true;
       } else {
@@ -634,7 +651,7 @@ async function paidRoomRequest(db, id, key, body, ctx) {
       }
     }
     if (g.phase === "finished" && g.payment.status === "funded") {
-      g.payment.status = "awaiting_settlement";
+      g.payment.status = gameType === "chess" && !g.winner ? "draw_pending_refund" : "awaiting_settlement";
       changed = true;
     }
     if (changed) {

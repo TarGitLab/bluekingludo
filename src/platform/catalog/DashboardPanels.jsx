@@ -15,7 +15,7 @@ export default function DashboardPanels() {
       </section>
       <section className="hub-panel hub-top-players">
         <div className="hub-panel-heading"><ReferenceSprite x={1380} y={566} w={28} h={28} width={24}/><h2>Top Players</h2><a href="/leaderboard" data-platform-page="leaderboard">View All <HubIcon name="arrow" /></a></div>
-        <p className="hub-rank-scope" id="hubRankScope">{SHOW_REFERENCE_DATA ? "Sample standings · not live" : "Base Sepolia · Ludo rankings"}</p>
+        <p className="hub-rank-scope" id="hubRankScope">{SHOW_REFERENCE_DATA ? "Sample standings · not live" : "Base Sepolia · Ludo & Chess rankings"}</p>
         <div className="hub-ranking-labels"><span>#</span><span>Player</span><span>Win Rate</span></div>
         <ol className="hub-rank-list" id="hubRankRows" hidden />
         {SHOW_REFERENCE_DATA && <ol className="hub-rank-list" id="hubReferenceRows">{REFERENCE_PLAYERS.map((p) =>

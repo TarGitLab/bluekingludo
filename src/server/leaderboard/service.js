@@ -22,7 +22,8 @@ export async function leaderboard(db, key, selectedWallet, mode = "testnet") {
     FROM rooms r, json_each(r.state,'$.players') p
     WHERE COALESCE(json_extract(r.state,'$.payment.mode'),'testnet')=? AND r.status='paid_finished' AND json_extract(r.state,'$.phase')='finished'
       AND r.size IN (2,4)
-      AND json_extract(r.state,'$.winner') IN ('red','blue','yellow','green')
+      AND ((COALESCE(json_extract(r.state,'$.gameType'),'ludo')='ludo' AND json_extract(r.state,'$.winner') IN ('red','blue','yellow','green'))
+        OR (json_extract(r.state,'$.gameType')='chess' AND r.size=2 AND json_extract(r.state,'$.winner') IN ('w','b') AND json_extract(r.state,'$.payment.status')='settled'))
       AND (SELECT count(*) FROM json_each(r.state,'$.players') w
         WHERE json_extract(w.value,'$.color')=json_extract(r.state,'$.winner')
           AND COALESCE(json_extract(w.value,'$.forfeit'),0)=0)=1
