@@ -5,7 +5,7 @@ export default function ReferenceSprite({ x, y, w, h, width, className = "" }) {
   return <span aria-hidden="true" className={"reference-sprite " + className} style={{
     width: renderedWidth,
     height: renderedWidth * h / w,
-    backgroundImage: 'url("./logo.webp")',
+    backgroundImage: 'url("/games/dashboard-art.webp")',
     backgroundSize: (1704 / w * 100) + "% " + (923 / h * 100) + "%",
     backgroundPosition: (x / (1704 - w) * 100) + "% " + (y / (923 - h) * 100) + "%",
   }} />;
