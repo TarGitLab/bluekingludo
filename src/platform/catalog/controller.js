@@ -18,7 +18,7 @@ export function initCatalogUI({ openWallet, getWallet }) {
   document.querySelectorAll("[data-planned-game]").forEach((button) => {
     button.addEventListener("click", () => {
       const game = getGame(button.dataset.plannedGame);
-      if (game) showInfo(game.name + " — coming soon", "This game is in the catalogue but is not playable yet. Ludo is available now.");
+      if (game) showInfo(game.name + " — coming soon", "This game is in the catalogue but is not playable yet. Ludo and Chess are available now.");
     });
   });
   document.getElementById("hubInfoClose").addEventListener("click", () => dialog.close());
@@ -44,7 +44,7 @@ export function renderCatalogRankings({ players = [], network, loading = false, 
   const showSample = SHOW_REFERENCE_DATA && !players.length;
   const sampleRows = document.getElementById("hubReferenceRows");
   if (sampleRows) sampleRows.hidden = !showSample;
-  document.getElementById("hubRankScope").textContent = showSample ? "Sample standings · not live" : network + " · Ludo rankings";
+  document.getElementById("hubRankScope").textContent = showSample ? "Sample standings · not live" : network + " · Ludo & Chess rankings";
   rows.hidden = showSample;
   rows.replaceChildren();
   for (const item of players.slice(0, 5)) {

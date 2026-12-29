@@ -3,7 +3,7 @@ import NetworkMenu from "./NetworkMenu";
 import WalletButton from "./WalletButton";
 import HubIcon from "../../platform/ui/HubIcon";
 import ReferenceSprite from "../../platform/ui/ReferenceSprite";
-import Image from "next/image";
+
 export default function Header() {
   return (
     <header className="topbar">
@@ -13,12 +13,12 @@ export default function Header() {
         data-platform-page="catalog"
         aria-label="BlueKing home"
       >
-        <Image
+        <img
           src="/logo.webp"
           alt="BlueKing"
           width={54}
           height={54}
-          priority
+          fetchPriority="high"
           className="hub-brand-mark"
         />
         <div>

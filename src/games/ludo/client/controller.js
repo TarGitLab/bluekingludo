@@ -280,6 +280,7 @@ function setMode(value, fromHeader = false) {
   if (value !== sessionState.mode && sessionState.game) reset();
 
   sessionState.mode = value;
+  document.dispatchEvent(new CustomEvent("blueking:mode-change",{detail:value}));
 
   updatePrize();
   render();
@@ -1367,7 +1368,7 @@ if (last) {
           updatePrize();
         }
         assign(data, true);
-        if (["waiting", "playing"].includes(data.game.phase) || paidPending()) routePage("play");
+        if (currentPage !== "chess" && (["waiting", "playing"].includes(data.game.phase) || paidPending())) routePage("play");
         if (data.game.phase !== "finished" || data.payment) syncRoom();
       } else save("ludo-room", null);
     })
