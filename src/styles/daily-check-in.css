@@ -1,0 +1,198 @@
+
+.daily-check-in {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 10px;
+  overflow: hidden;
+  border-radius: 16px;
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(221, 90, 255, 0.45),
+      transparent 50%
+    ),
+    linear-gradient(145deg, #6800cf, #49008c, #a000e8);
+  color: #ffffff;
+  text-decoration: none;
+  text-align: center;
+  box-shadow: 0 5px 18px rgba(115, 0, 200, 0.2);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.daily-check-in:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(115, 0, 200, 0.3);
+}
+
+.daily-check-in:focus-visible {
+  outline: 3px solid #b879ff;
+  outline-offset: 3px;
+}
+
+/* Calendar artwork */
+
+.check-in-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 90px;
+  flex-shrink: 0;
+}
+
+.check-in-calendar {
+  position: relative;
+  width: 66px;
+  height: 66px;
+  background: linear-gradient(145deg, #ffffff, #d8b5ff);
+  border-radius: 12px;
+  transform: rotate(-12deg);
+  box-shadow: 4px 7px 12px rgba(0, 0, 0, 0.3);
+}
+
+.calendar-header {
+  height: 20px;
+  border-radius: 12px 12px 0 0;
+  background: linear-gradient(135deg, #ed30ff, #9000ed);
+}
+
+.check-in-calendar::before,
+.check-in-calendar::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  width: 7px;
+  height: 18px;
+  border-radius: 5px;
+  background: #d99aff;
+}
+
+.check-in-calendar::before {
+  left: 14px;
+}
+
+.check-in-calendar::after {
+  right: 14px;
+}
+
+.calendar-tick {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin: 8px auto;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #b400ff, #6800da);
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.check-in-sparkle {
+  color: #ffd45e;
+  font-size: 20px;
+}
+
+/* Card content */
+
+.check-in-content {
+  width: 100%;
+  min-width: 0;
+}
+
+.check-in-content h3 {
+  margin: 4px 0 6px;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.check-in-content p {
+  margin: 0 0 14px;
+  color: #f2dfff;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.check-in-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 0.2s;
+}
+
+.daily-check-in:hover .check-in-button {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Desktop */
+
+.daily-check-in--desktop {
+  margin-top: auto;
+}
+
+.daily-check-in--mobile {
+  display: none;
+}
+
+/* Mobile and tablet */
+
+@media (max-width: 1050px) {
+  .daily-check-in--desktop {
+    display: none;
+  }
+
+  .daily-check-in--mobile {
+    display: flex;
+    flex-direction: row;
+    gap: 14px;
+    padding: 18px 14px;
+    margin: 14px 0;
+    text-align: left;
+  }
+
+  .daily-check-in--mobile .check-in-art {
+    width: 30%;
+  }
+
+  .daily-check-in--mobile .check-in-content {
+    flex: 1;
+  }
+
+  .daily-check-in--mobile h3 {
+    font-size: 20px;
+  }
+
+  .daily-check-in--mobile p {
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+
+  .daily-check-in--mobile .check-in-button {
+    background: #ffffff;
+    color: #7800d4;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .daily-check-in,
+  .check-in-button {
+    transition: none;
+  }
+
+  .daily-check-in:hover {
+    transform: none;
+  }
+}

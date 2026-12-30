@@ -9,6 +9,7 @@ import SettlementDialog from "./feedback/SettlementDialog";
 import Sidebar from "../platform/layout/Sidebar";
 import CatalogView from "../platform/catalog/CatalogView";
 import HubInfoDialog from "../platform/catalog/HubInfoDialog";
+import CheckInView from "../platform/check-in/CheckInView";
 import GameViews from "../games/views";
 
 // Shared platform shell. Legacy game views remain mounted to preserve matches.
@@ -20,6 +21,7 @@ export default function GameShell() {
         <Sidebar />
         <main className="hub-main">
           <CatalogView />
+          <CheckInView />
           <GameViews />
           <Leaderboard />
           <Footer />
