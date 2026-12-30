@@ -10,24 +10,24 @@
   background:
     radial-gradient(
       circle at 20% 20%,
-      rgba(221, 90, 255, 0.45),
+      rgba(90, 155, 255, 0.45),
       transparent 50%
     ),
-    linear-gradient(145deg, #6800cf, #49008c, #a000e8);
+    linear-gradient(145deg, #004ccf, #00338c, #0055e8);
   color: #ffffff;
   text-decoration: none;
   text-align: center;
-  box-shadow: 0 5px 18px rgba(115, 0, 200, 0.2);
+  box-shadow: 0 5px 18px rgba(0, 82, 255, 0.2);
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .daily-check-in:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(115, 0, 200, 0.3);
+  box-shadow: 0 8px 24px rgba(0, 82, 255, 0.3);
 }
 
 .daily-check-in:focus-visible {
-  outline: 3px solid #b879ff;
+  outline: 3px solid #79aaff;
   outline-offset: 3px;
 }
 
@@ -46,7 +46,7 @@
   position: relative;
   width: 66px;
   height: 66px;
-  background: linear-gradient(145deg, #ffffff, #d8b5ff);
+  background: linear-gradient(145deg, #ffffff, #b8d1fc);
   border-radius: 12px;
   transform: rotate(-12deg);
   box-shadow: 4px 7px 12px rgba(0, 0, 0, 0.3);
@@ -55,7 +55,7 @@
 .calendar-header {
   height: 20px;
   border-radius: 12px 12px 0 0;
-  background: linear-gradient(135deg, #ed30ff, #9000ed);
+  background: linear-gradient(135deg, #307cff, #0057ed);
 }
 
 .check-in-calendar::before,
@@ -66,7 +66,7 @@
   width: 7px;
   height: 18px;
   border-radius: 5px;
-  background: #d99aff;
+  background: #9ec0fb;
 }
 
 .check-in-calendar::before {
@@ -84,7 +84,7 @@
   height: 30px;
   margin: 8px auto;
   border-radius: 50%;
-  background: linear-gradient(135deg, #b400ff, #6800da);
+  background: linear-gradient(135deg, #005eff, #0050da);
   color: #ffffff;
   font-size: 22px;
   font-weight: 800;
@@ -112,7 +112,7 @@
 
 .check-in-content p {
   margin: 0 0 14px;
-  color: #f2dfff;
+  color: #e0ebfe;
   font-size: 12px;
   line-height: 1.5;
 }
@@ -181,7 +181,7 @@
 
   .daily-check-in--mobile .check-in-button {
     background: #ffffff;
-    color: #7800d4;
+    color: #004ed4;
     font-size: 14px;
   }
 }

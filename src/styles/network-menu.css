@@ -56,8 +56,8 @@
   flex: none;
 }
 .network-switch-trigger[data-selected-mode="testnet"] .network-mode-icon {
-  color: #7153bf;
-  background: #eee9fb;
+  color: #4d79c5;
+  background: #f1f5fc;
 }
 .network-switch-trigger[data-selected-mode="mainnet"] .network-mode-icon {
   color: #0052ff;
@@ -134,8 +134,8 @@
   background: #e2ebff;
 }
 .network-option-icon.testnet-icon {
-  color: #7153bf;
-  background: #eee9fb;
+  color: #4d79c5;
+  background: #f1f5fc;
 }
 .network-option-icon.free-icon {
   color: #087c53;
