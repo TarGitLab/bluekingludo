@@ -39,7 +39,7 @@ body { background: linear-gradient(115deg,#f1f5fd 0,#f9fbfe 45%,#f5f8fd 100%); }
 .topbar .network-switch-trigger, .topbar .swap-btn { min-height: 48px; border: 1px solid #f2f6fc; border-radius: 14px; background: #fdfeff; color: #0b2043; box-shadow: 0 3px 10px #22478611; }
 .topbar .wallet { min-height: 48px; font-weight: 750; background: var(--hub-gradient); border-radius: 15px; padding: 12px 18px; box-shadow: 0 3px 10px #0058ef28; }
 .topbar .wallet:hover { background: var(--hub-accent-hover); }
-.topbar .network-switch-trigger[data-selected-mode="free"] .network-mode-icon { background: url("/games/dashboard-art.webp") no-repeat; background-size: 3098.18% 1678.18%; background-position: 5.761% 1.9585%; border-radius: 7px; }
+.topbar .network-switch-trigger[data-selected-mode="free"] .network-mode-icon { background: url("/games/artwork/free-play.webp") center / contain no-repeat; border-radius: 7px; }
 .topbar .network-switch-trigger[data-selected-mode="free"] .network-mode-icon img { opacity: 0; }
 .topbar #swapBtn svg { color: #0c4ebf; }
 .hub-layout { max-width: 1900px; grid-template-columns: var(--hub-sidebar) minmax(0,1fr); gap: 12px; padding: 0 26px 0 17px; }

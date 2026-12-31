@@ -1,27 +1,17 @@
-
 import { CATEGORIES, GAMES } from "../../games/registry";
 import GameCard from "./GameCard";
 import GameArtwork from "./GameArtwork";
 import DashboardPanels from "./DashboardPanels";
 import HubIcon from "../ui/HubIcon";
-import ReferenceSprite from "../ui/ReferenceSprite";
+import DashboardImage from "../ui/DashboardImage";
 import { SHOW_REFERENCE_DATA } from "./reference-data";
 import DailyCheckInCard from "../check-in/DailyCheckInCard";
 
-const hero = {
-  src: "/games/dashboard-art.webp",
-  x: 798,
-  y: 85,
-  width: 625,
-  height: 248,
-  sheetWidth: 1704,
-  sheetHeight: 923
-};
+const hero = { src: "/games/artwork/hero.webp" };
 
 export default function CatalogView() {
   return (
     <section id="catalogView" aria-label="Game catalogue">
-
       <div className="hub-hero">
         <GameArtwork artwork={hero} className="hub-hero-art" />
 
@@ -36,7 +26,7 @@ export default function CatalogView() {
 
         <div className="hub-hero-stats">
           <div className="hub-hero-stat">
-            <ReferenceSprite x={1449} y={140} w={40} h={40} width={40} />
+            <DashboardImage asset="players" w={40} h={40} width={40} />
             <div>
               <span>Total Players</span>
               <strong>
@@ -47,7 +37,7 @@ export default function CatalogView() {
           </div>
 
           <div className="hub-hero-stat">
-            <ReferenceSprite x={1449} y={225} w={40} h={42} width={40} />
+            <DashboardImage asset="rewards" w={40} h={42} width={40} />
             <div>
               <span>Total Rewards</span>
               <strong>
@@ -83,11 +73,7 @@ export default function CatalogView() {
               </div>
             </div>
 
-            <div
-              className="hub-filters"
-              role="group"
-              aria-label="Filter games"
-            >
+            <div className="hub-filters" role="group" aria-label="Filter games">
               {CATEGORIES.map((category) => (
                 <button
                   type="button"
