@@ -183,10 +183,7 @@ export default function CheckInView() {
           <section className="ci-dark ci-keep">
             <img src={art("keep-art")} alt="" />
             <h2>🏆 Keep Your Streak!</h2>
-            <p>
-              Check in every day to earn
-              <br /> bigger rewards!
-            </p>
+            <p>Check in every day to earn bigger rewards!</p>
           </section>
         </aside>
       </div>
