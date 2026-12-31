@@ -2,7 +2,6 @@
 import NetworkMenu from "./NetworkMenu";
 import WalletButton from "./WalletButton";
 import HubIcon from "../../platform/ui/HubIcon";
-import ReferenceSprite from "../../platform/ui/ReferenceSprite";
 
 export default function Header() {
   return (

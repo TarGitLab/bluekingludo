@@ -40,12 +40,12 @@
   font-weight: 750;
 }
 .free-pill[data-mode-status="testnet"] {
-  background: #f0ebff;
-  color: #6644ad;
-  border-color: #e1d7f8;
+  background: #f5f8fe;
+  color: #3e69b3;
+  border-color: #d8e3f7;
 }
 .free-pill[data-mode-status="testnet"] .dot {
-  background: #8264d2;
+  background: #5d8bd9;
 }
 .free-pill[data-mode-status="mainnet"] {
   background: #edf1f7;

@@ -14,7 +14,7 @@
 }
 .network-option-icon.testnet-icon,
 .network-switch-trigger[data-selected-mode="testnet"] .network-mode-icon {
-  background: #eee9fb;
+  background: #f1f5fc;
 }
 .network-switch-trigger[data-wallet-mismatch="true"] {
   border-color: #e6bc70;

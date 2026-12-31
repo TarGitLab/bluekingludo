@@ -3,6 +3,7 @@ import { getGame, gamePath, liveGames } from "../../games/registry.js";
 export const platformRoutes = () => [
   { page: "catalog", path: "/", viewId: "catalogView", title: "BlueKing — Games on Base" },
   ...liveGames().map((game) => ({ page: game.page || game.id, path: gamePath(game), viewId: game.viewId, title: game.name + " — BlueKing" })),
+  { page: "check-in", path: "/check-in", viewId: "checkInView", title: "Daily Check-In — BlueKing" },
   { page: "leaderboard", path: "/leaderboard", viewId: "leaderboardView", title: "Leaderboard — BlueKing" },
 ];
 
