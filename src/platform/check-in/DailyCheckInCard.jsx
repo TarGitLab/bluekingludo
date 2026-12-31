@@ -1,8 +1,8 @@
 export default function DailyCheckInCard({ placement = "desktop" }) {
   return (
     <a
-      href="/check-in"
-      data-platform-page="check-in"
+      // href="/check-in"
+      // data-platform-page="check-in"
       className={`daily-check-in daily-check-in--${placement}`}
     >
       <div className="check-in-art">
